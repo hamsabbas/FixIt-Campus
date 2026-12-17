@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Tab",
+    "tag": "A",
+    "id": "",
+    "text": "Skip to main content",
+    "outline": "solid 3px",
+    "shadow": false
+  },
+  {
+    "key": "Tab",
+    "tag": "INPUT",
+    "id": "email",
+    "text": "you@university.edu",
+    "outline": "solid 3px",
+    "shadow": false
+  },
+  {
+    "key": "Tab",
+    "tag": "INPUT",
+    "id": "password",
+    "text": "Enter your password",
+    "outline": "solid 3px",
+    "shadow": false
+  },
+  {
+    "key": "Tab",
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Sign in\n\u2192",
+    "outline": "solid 3px",
+    "shadow": true
+  },
+  {
+    "key": "Shift+Tab x2",
+    "tag": "INPUT",
+    "id": "email",
+    "text": "you@university.edu",
+    "outline": "solid 3px",
+    "shadow": false
+  },
+  {
+    "key": "typed email, Tab, password, Enter",
+    "signed_in": true
+  },
+  {
+    "key": "Tab",
+    "tag": "A",
+    "id": "",
+    "text": "F\nFixItCampus",
+    "outline": "solid 3px",
+    "shadow": false
+  },
+  {
+    "key": "Tab",
+    "tag": "BUTTON",
+    "id": "",
+    "text": "\u25a4\nRequests",
+    "outline": "solid 3px",
+    "shadow": false
+  }
+]

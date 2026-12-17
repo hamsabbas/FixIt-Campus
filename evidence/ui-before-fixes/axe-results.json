@@ -1,0 +1,125 @@
+{
+  "login": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 4,
+      "targets": [
+        ".login-card > .brand > span:nth-child(2) > .brand-muted",
+        ".login-card > .eyebrow",
+        ".muted"
+      ]
+    }
+  ],
+  "requests list (student)": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 20,
+      "targets": [
+        ".brand-muted",
+        ".side-label",
+        ".nav-link[data-action=\"new\"] > span"
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "nodes": 2,
+      "targets": [
+        "button[data-open=\"2\"]",
+        "button[data-open=\"1\"]"
+      ]
+    }
+  ],
+  "new request form": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 14,
+      "targets": [
+        ".brand-muted",
+        ".side-label",
+        ".nav-link[data-action=\"requests\"] > span"
+      ]
+    }
+  ],
+  "request details (student)": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 24,
+      "targets": [
+        ".brand-muted",
+        ".side-label",
+        ".nav-link[data-action=\"requests\"] > span"
+      ]
+    }
+  ],
+  "requests list (staff)": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 26,
+      "targets": [
+        ".brand-muted",
+        ".side-label",
+        ".help-card > p"
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "nodes": 4,
+      "targets": [
+        "button[data-open=\"4\"]",
+        "button[data-open=\"3\"]",
+        "button[data-open=\"2\"]"
+      ]
+    }
+  ],
+  "request details (staff)": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 24,
+      "targets": [
+        ".brand-muted",
+        ".side-label",
+        ".nav-link > span"
+      ]
+    }
+  ],
+  "requests list (mobile)": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 23,
+      "targets": [
+        ".brand-muted",
+        ".nav-link[data-action=\"new\"] > span",
+        ".breadcrumb"
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "nodes": 4,
+      "targets": [
+        "button[data-open=\"4\"]",
+        "button[data-open=\"3\"]",
+        "button[data-open=\"2\"]"
+      ]
+    }
+  ]
+}

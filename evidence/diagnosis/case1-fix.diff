@@ -1,0 +1,4 @@
+185a186,188
+>     // Body-parser errors are the client's fault: answer 400/413, not 500.
+>     if (err.type === "entity.parse.failed") return res.status(400).json({ error: "The request body is not valid JSON." });
+>     if (err.type === "entity.too.large") return res.status(413).json({ error: "The request body is too large." });

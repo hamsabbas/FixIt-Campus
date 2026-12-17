@@ -1,0 +1,5 @@
+{
+  "alerts": [],
+  "img_elements_in_title": 0,
+  "title_text": "<img src=x onerror=alert(1)>"
+}
