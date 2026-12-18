@@ -38,4 +38,4 @@ First Tab reaches "Skip to main content"; then email, password, Sign in. Sign-in
 Screens checked at 1280 px and 390 px (`../ui/12-mobile-list.png`); no horizontal scrolling at 390 px.
 
 ## Browsers
-Tested in Google Chrome (desktop and mobile emulation). Other browsers not yet tested.
+J1-J3 completed in Google Chrome and in Microsoft Edge on Windows (`edge-sign-in.png`, `edge-test.png`: request #4 created by a student and moved to Assigned by staff). Firefox and Safari not yet tested (D-6).
