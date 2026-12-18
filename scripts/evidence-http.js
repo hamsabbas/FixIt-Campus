@@ -2,12 +2,13 @@
 // for J1-J3, validation, security and persistence into evidence/.
 // Usage: npm run evidence:http
 import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import Database from "better-sqlite3";
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dbFile = path.join(os.tmpdir(), `fixit-evidence-${Date.now()}.sqlite`);
 const PORT = 3456;
 const BASE = `http://localhost:${PORT}`;

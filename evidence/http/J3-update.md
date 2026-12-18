@@ -1,6 +1,6 @@
 # J3-update
 
-Recorded 2026-12-16T22:51:42.508Z against the real server (fresh database).
+Recorded 2026-12-18T14:17:29.750Z against the real server (fresh database).
 
 ### PASS - Student cannot change status
 
@@ -112,8 +112,8 @@ Database check: status still New
     "description": "The connection drops repeatedly during lectures in this room.",
     "status": "Assigned",
     "reporter_id": 1,
-    "created_at": "2026-12-16 22:51:41",
-    "updated_at": "2026-12-16 22:51:41",
+    "created_at": "2026-12-18 14:17:28",
+    "updated_at": "2026-12-18 14:17:28",
     "building_code": "A",
     "building_name": "Engineering Building",
     "room_code": "102",
@@ -124,7 +124,7 @@ Database check: status still New
         "from_status": null,
         "to_status": "New",
         "note": "Request submitted",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Nouran Ahmed",
         "actor_role": "student"
       },
@@ -133,7 +133,7 @@ Database check: status still New
         "from_status": "New",
         "to_status": "Assigned",
         "note": "Assigned to the network technician.",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Ahmed Ayoub",
         "actor_role": "staff"
       }
@@ -170,8 +170,8 @@ Database check: stored status Assigned; newest history row {"to_status":"Assigne
     "description": "The connection drops repeatedly during lectures in this room.",
     "status": "In progress",
     "reporter_id": 1,
-    "created_at": "2026-12-16 22:51:41",
-    "updated_at": "2026-12-16 22:51:41",
+    "created_at": "2026-12-18 14:17:28",
+    "updated_at": "2026-12-18 14:17:28",
     "building_code": "A",
     "building_name": "Engineering Building",
     "room_code": "102",
@@ -182,7 +182,7 @@ Database check: stored status Assigned; newest history row {"to_status":"Assigne
         "from_status": null,
         "to_status": "New",
         "note": "Request submitted",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Nouran Ahmed",
         "actor_role": "student"
       },
@@ -191,7 +191,7 @@ Database check: stored status Assigned; newest history row {"to_status":"Assigne
         "from_status": "New",
         "to_status": "Assigned",
         "note": "Assigned to the network technician.",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Ahmed Ayoub",
         "actor_role": "staff"
       },
@@ -200,7 +200,7 @@ Database check: stored status Assigned; newest history row {"to_status":"Assigne
         "from_status": "Assigned",
         "to_status": "In progress",
         "note": "Access point is being checked.",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Ahmed Ayoub",
         "actor_role": "staff"
       }
@@ -258,8 +258,8 @@ Database check: status still In progress
     "description": "The connection drops repeatedly during lectures in this room.",
     "status": "Resolved",
     "reporter_id": 1,
-    "created_at": "2026-12-16 22:51:41",
-    "updated_at": "2026-12-16 22:51:41",
+    "created_at": "2026-12-18 14:17:28",
+    "updated_at": "2026-12-18 14:17:28",
     "building_code": "A",
     "building_name": "Engineering Building",
     "room_code": "102",
@@ -270,7 +270,7 @@ Database check: status still In progress
         "from_status": null,
         "to_status": "New",
         "note": "Request submitted",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Nouran Ahmed",
         "actor_role": "student"
       },
@@ -279,7 +279,7 @@ Database check: status still In progress
         "from_status": "New",
         "to_status": "Assigned",
         "note": "Assigned to the network technician.",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Ahmed Ayoub",
         "actor_role": "staff"
       },
@@ -288,7 +288,7 @@ Database check: status still In progress
         "from_status": "Assigned",
         "to_status": "In progress",
         "note": "Access point is being checked.",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Ahmed Ayoub",
         "actor_role": "staff"
       },

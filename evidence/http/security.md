@@ -1,6 +1,6 @@
 # security
 
-Recorded 2026-12-16T22:51:42.509Z against the real server (fresh database).
+Recorded 2026-12-18T14:17:29.751Z against the real server (fresh database).
 
 ### PASS - SQL injection text in search
 
@@ -46,8 +46,8 @@ Database check: 0 rows returned (the text is a parameter, not SQL); all 4 rows s
     "description": "<script>alert('xss')</script> lights are off",
     "status": "New",
     "reporter_id": 1,
-    "created_at": "2026-12-16 22:51:41",
-    "updated_at": "2026-12-16 22:51:41",
+    "created_at": "2026-12-18 14:17:28",
+    "updated_at": "2026-12-18 14:17:28",
     "building_code": "C",
     "building_name": "Library Building",
     "room_code": "Lab 2",
@@ -58,7 +58,7 @@ Database check: 0 rows returned (the text is a parameter, not SQL); all 4 rows s
         "from_status": null,
         "to_status": "New",
         "note": "Request submitted",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Nouran Ahmed",
         "actor_role": "student"
       }
@@ -107,7 +107,7 @@ Content-Security-Policy is not set because helmet is configured with contentSecu
 ### Session cookie
 
 ```
-fixit.sid=s%3AfdG8rKJCcFzr2ex923GiMQST_0-ZXCyx.7IfMTweVBLnnjHWwyx0Peb3%2F0BpA5fYnIpyEF5LOsOg; Path=/; Expires=Thu, 17 Dec 2026 02:51:41 GMT; HttpOnly; SameSite=Lax
+fixit.sid=s%3AUYAAfy_xwnczXQQPg2FNwY0COi7AoPow.mLei%2BwOI28Reeof8d3aET4EePg1uBVzpsDWT5kllw1I; Path=/; Expires=Fri, 18 Dec 2026 18:17:28 GMT; HttpOnly; SameSite=Lax
 ```
 
 HttpOnly and SameSite=Lax are set; Secure is added when NODE_ENV=production.

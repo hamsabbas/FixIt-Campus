@@ -1,6 +1,6 @@
 # J2-create
 
-Recorded 2026-12-16T22:51:42.508Z against the real server (fresh database).
+Recorded 2026-12-18T14:17:29.741Z against the real server (fresh database).
 
 ### PASS - Valid request is created
 
@@ -32,8 +32,8 @@ Recorded 2026-12-16T22:51:42.508Z against the real server (fresh database).
     "description": "The connection drops repeatedly during lectures in this room.",
     "status": "New",
     "reporter_id": 1,
-    "created_at": "2026-12-16 22:51:41",
-    "updated_at": "2026-12-16 22:51:41",
+    "created_at": "2026-12-18 14:17:28",
+    "updated_at": "2026-12-18 14:17:28",
     "building_code": "A",
     "building_name": "Engineering Building",
     "room_code": "102",
@@ -44,7 +44,7 @@ Recorded 2026-12-16T22:51:42.508Z against the real server (fresh database).
         "from_status": null,
         "to_status": "New",
         "note": "Request submitted",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Nouran Ahmed",
         "actor_role": "student"
       }
@@ -312,8 +312,8 @@ Database check: count unchanged
     "description": "The connection drops repeatedly during lectures in this room.",
     "status": "New",
     "reporter_id": 1,
-    "created_at": "2026-12-16 22:51:41",
-    "updated_at": "2026-12-16 22:51:41",
+    "created_at": "2026-12-18 14:17:28",
+    "updated_at": "2026-12-18 14:17:28",
     "building_code": "A",
     "building_name": "Engineering Building",
     "room_code": "Lab 1",
@@ -324,7 +324,7 @@ Database check: count unchanged
         "from_status": null,
         "to_status": "New",
         "note": "Request submitted",
-        "created_at": "2026-12-16 22:51:41",
+        "created_at": "2026-12-18 14:17:28",
         "actor_name": "Nouran Ahmed",
         "actor_role": "student"
       }
