@@ -7,10 +7,14 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import Database from "better-sqlite3";
+import crypto from "node:crypto";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dbFile = path.join(os.tmpdir(), `fixit-evidence-${Date.now()}.sqlite`);
 const PORT = 3456;
+// Random seed passwords for this run only, passed to the server through its environment.
+const STUDENT_PW = crypto.randomBytes(12).toString("hex");
+const STAFF_PW = crypto.randomBytes(12).toString("hex");
 const BASE = `http://localhost:${PORT}`;
 const out = {};
 let results = [];
@@ -23,7 +27,7 @@ const one = (sql, ...p) => q(sql, ...p)[0];
 
 function startServer() {
   return new Promise((resolve, reject) => {
-    server = spawn(process.execPath, ["server/server.js"], { cwd: root, env: { ...process.env, PORT: String(PORT), DB_FILE: dbFile, SESSION_SECRET: "evidence-secret" } });
+    server = spawn(process.execPath, ["server/server.js"], { cwd: root, env: { ...process.env, PORT: String(PORT), DB_FILE: dbFile, SESSION_SECRET: "evidence-secret", SEED_STUDENT_PASSWORD: STUDENT_PW, SEED_STAFF_PASSWORD: STAFF_PW } });
     server.stdout.on("data", (d) => { if (String(d).includes("running")) resolve(); });
     server.on("error", reject);
     setTimeout(() => reject(new Error("server did not start")), 8000);
@@ -62,7 +66,7 @@ async function main() {
   // ---------- J1 ----------
   const F1 = "J1-browse.md";
   check(F1, "Signed-out list is refused", "GET", "/api/requests", undefined, await anon("GET", "/api/requests"), 401);
-  const login = await student("POST", "/api/auth/login", { email: "nouran.ahmed13@msa.edu.eg", password: "Student123!" });
+  const login = await student("POST", "/api/auth/login", { email: "nouran.ahmed13@msa.edu.eg", password: STUDENT_PW });
   check(F1, "Student signs in", "POST", "/api/auth/login", { email: "nouran.ahmed13@msa.edu.eg", password: "(hidden)" }, login, 200, `Set-Cookie: \`${login.setCookie}\``);
   let r = await student("GET", "/api/requests");
   check(F1, "List all requests", "GET", "/api/requests", undefined, r, 200, truth(r.body.requests.length === count(), `API returned ${r.body.requests.length} rows; SELECT COUNT(*) FROM requests = ${count()}`));
@@ -105,7 +109,7 @@ async function main() {
   const dup = { building: "A", room: "101", category: "projector", priority: "Low", title: "Projector still broken", description: "The projector in room 101 still does not turn on." };
   r = await student("POST", "/api/requests", dup);
   check(F2, "Duplicate open request (same room and category)", "POST", "/api/requests", dup, r, 409, truth(count() === before, `count unchanged (${before}); existing request #${r.body.existingRequest?.id}`));
-  await staff("POST", "/api/auth/login", { email: "ahmed.ayoub@msa.edu.eg", password: "Staff123!" });
+  await staff("POST", "/api/auth/login", { email: "ahmed.ayoub@msa.edu.eg", password: STAFF_PW });
   before = count();
   check(F2, "Staff cannot create a request", "POST", "/api/requests", { ...valid, room: "201" }, await staff("POST", "/api/requests", { ...valid, room: "201" }), 403, truth(count() === before, "count unchanged"));
   const spoof = { ...valid, room: "Lab 1", category: "lighting", title: "Lights flickering", reporter_id: 2 };
@@ -176,7 +180,7 @@ async function main() {
   log(F6, `2. Server stopped. GET /api/health -> connection ${refused}\n`);
   await startServer();
   const again = agent();
-  await again("POST", "/api/auth/login", { email: "nouran.ahmed13@msa.edu.eg", password: "Student123!" });
+  await again("POST", "/api/auth/login", { email: "nouran.ahmed13@msa.edu.eg", password: STUDENT_PW });
   r = await again("GET", `/api/requests/${pid}`);
   const okP = r.status === 200 && r.body.request.title === keep.title && refused === "refused";
   log(F6, `3. Server started again (no seeding of existing data). GET /api/requests/${pid} -> ${r.status}, title "${r.body.request?.title}"\n\n${okP ? "PASS" : "FAIL"}: the request survived the restart because it is stored in the SQLite file, not in memory.\n`);

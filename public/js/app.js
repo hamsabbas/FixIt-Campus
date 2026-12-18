@@ -35,7 +35,7 @@ function renderLogin(error = "", email = "") {
             <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
             <button class="btn btn-primary btn-wide" type="submit">Sign in <span>→</span></button>
           </form>
-          <div class="demo-hint"><strong>Demo access</strong><br>Students: nouran.ahmed13@msa.edu.eg, hams.abbas@msa.edu.eg<br>Staff: ahmed.ayoub@msa.edu.eg<br>Password: Student123! / Staff123!</div>
+          <div class="demo-hint"><strong>Demo access</strong><br>Students: nouran.ahmed13@msa.edu.eg, hams.abbas@msa.edu.eg<br>Staff: ahmed.ayoub@msa.edu.eg<br>Passwords: the values set in your .env file</div>
         </div>
       </section>
     </main>`;

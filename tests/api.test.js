@@ -1,17 +1,21 @@
 import test, { before, after, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
+import crypto from "node:crypto";
 import { createDatabase } from "../server/db.js";
 import { createApp } from "../server/app.js";
 
 let db, app, student, staff;
+// Random passwords for each test run: no real password is stored in the repository.
+const STUDENT_PW = crypto.randomBytes(12).toString("hex");
+const STAFF_PW = crypto.randomBytes(12).toString("hex");
 const login = async (agent, email, password) => {
   const res = await agent.post("/api/auth/login").send({ email, password });
   assert.equal(res.status, 200);
   return res;
 };
 before(() => {
-  db = createDatabase(":memory:");
+  db = createDatabase(":memory:", { studentPassword: STUDENT_PW, staffPassword: STAFF_PW });
   app = createApp({ db, sessionSecret: "test-secret" });
   student = request.agent(app);
   staff = request.agent(app);
@@ -19,7 +23,7 @@ before(() => {
 after(() => db.close());
 
 test("J1: signed-in user can browse and filter requests", async () => {
-  await login(student, "nouran.ahmed13@msa.edu.eg", "Student123!");
+  await login(student, "nouran.ahmed13@msa.edu.eg", STUDENT_PW);
   const res = await student.get("/api/requests?building=A&category=projector");
   assert.equal(res.status, 200);
   assert.ok(Array.isArray(res.body.requests));
@@ -69,7 +73,7 @@ test("J3: student is forbidden from changing status", async () => {
 });
 
 test("J3: staff must follow transition order and provide a resolution note", async () => {
-  await login(staff, "ahmed.ayoub@msa.edu.eg", "Staff123!");
+  await login(staff, "ahmed.ayoub@msa.edu.eg", STAFF_PW);
   const created = await student.post("/api/requests").send({
     building: "B", room: "105", category: "furniture", priority: "Medium",
     title: "Desk needs repair", description: "A desk is unstable and needs maintenance."

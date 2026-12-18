@@ -7,7 +7,10 @@ import bcrypt from "bcryptjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const defaultFile = path.resolve(here, "../data/fixit-campus.sqlite");
 
-export function createDatabase(filename = process.env.DB_FILE ? path.resolve(process.cwd(), process.env.DB_FILE) : defaultFile) {
+export function createDatabase(
+  filename = process.env.DB_FILE ? path.resolve(process.cwd(), process.env.DB_FILE) : defaultFile,
+  { studentPassword = process.env.SEED_STUDENT_PASSWORD, staffPassword = process.env.SEED_STAFF_PASSWORD } = {}
+) {
   fs.mkdirSync(path.dirname(filename), { recursive: true });
   const db = new Database(filename);
   db.pragma("foreign_keys = ON");
@@ -60,10 +63,15 @@ export function createDatabase(filename = process.env.DB_FILE ? path.resolve(pro
 
   const userCount = db.prepare("SELECT COUNT(*) AS n FROM users").get().n;
   if (userCount === 0) {
+    // Seed passwords come from .env (never from the code), so no password is committed to Git.
+    if (!studentPassword || !staffPassword || studentPassword.length < 8 || staffPassword.length < 8) {
+      db.close();
+      throw new Error("Set SEED_STUDENT_PASSWORD and SEED_STAFF_PASSWORD (at least 8 characters each) in .env before the first start. See README.");
+    }
     const insertUser = db.prepare("INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,?)");
-    insertUser.run("Nouran Ahmed", "nouran.ahmed13@msa.edu.eg", bcrypt.hashSync("Student123!", 10), "student");
-    insertUser.run("Hams Abbas", "hams.abbas@msa.edu.eg", bcrypt.hashSync("Student123!", 10), "student");
-    insertUser.run("Ahmed Ayoub", "ahmed.ayoub@msa.edu.eg", bcrypt.hashSync("Staff123!", 10), "staff");
+    insertUser.run("Nouran Ahmed", "nouran.ahmed13@msa.edu.eg", bcrypt.hashSync(studentPassword, 10), "student");
+    insertUser.run("Hams Abbas", "hams.abbas@msa.edu.eg", bcrypt.hashSync(studentPassword, 10), "student");
+    insertUser.run("Ahmed Ayoub", "ahmed.ayoub@msa.edu.eg", bcrypt.hashSync(staffPassword, 10), "staff");
   }
 
   const buildingCount = db.prepare("SELECT COUNT(*) AS n FROM buildings").get().n;
