@@ -1,6 +1,6 @@
 # J1-browse
 
-Recorded 2026-12-18T14:17:29.740Z against the real server (fresh database).
+Recorded 2026-12-18T14:42:12.258Z against the real server (fresh database).
 
 ### PASS - Signed-out list is refused
 
@@ -38,7 +38,7 @@ Recorded 2026-12-18T14:17:29.740Z against the real server (fresh database).
 }
 ```
 
-Set-Cookie: `fixit.sid=s%3AUYAAfy_xwnczXQQPg2FNwY0COi7AoPow.mLei%2BwOI28Reeof8d3aET4EePg1uBVzpsDWT5kllw1I; Path=/; Expires=Fri, 18 Dec 2026 18:17:28 GMT; HttpOnly; SameSite=Lax`
+Set-Cookie: `fixit.sid=s%3ASNh_l30L8d6SLx-X3tZriV-t5iJ9oqYI.jWWN7pc%2FkFFqxw6Pug8CL8su7rlENOCQDKTaefqp9kU; Path=/; Expires=Fri, 18 Dec 2026 18:42:11 GMT; HttpOnly; SameSite=Lax`
 
 ### PASS - List all requests
 
@@ -56,8 +56,8 @@ Set-Cookie: `fixit.sid=s%3AUYAAfy_xwnczXQQPg2FNwY0COi7AoPow.mLei%2BwOI28Reeof8d3
       "category": "ac",
       "priority": "Medium",
       "status": "In progress",
-      "created_at": "2026-12-18 14:17:28",
-      "updated_at": "2026-12-18 14:17:28",
+      "created_at": "2026-12-18 14:42:10",
+      "updated_at": "2026-12-18 14:42:10",
       "building_code": "B",
       "building_name": "Main Academic Building",
       "room_code": "202",
@@ -70,8 +70,8 @@ Set-Cookie: `fixit.sid=s%3AUYAAfy_xwnczXQQPg2FNwY0COi7AoPow.mLei%2BwOI28Reeof8d3
       "category": "projector",
       "priority": "High",
       "status": "New",
-      "created_at": "2026-12-18 14:17:28",
-      "updated_at": "2026-12-18 14:17:28",
+      "created_at": "2026-12-18 14:42:10",
+      "updated_at": "2026-12-18 14:42:10",
       "building_code": "A",
       "building_name": "Engineering Building",
       "room_code": "101",
@@ -99,8 +99,8 @@ Database check: API returned 2 rows; SELECT COUNT(*) FROM requests = 2
       "category": "ac",
       "priority": "Medium",
       "status": "In progress",
-      "created_at": "2026-12-18 14:17:28",
-      "updated_at": "2026-12-18 14:17:28",
+      "created_at": "2026-12-18 14:42:10",
+      "updated_at": "2026-12-18 14:42:10",
       "building_code": "B",
       "building_name": "Main Academic Building",
       "room_code": "202",
@@ -168,8 +168,8 @@ Database check: 0 rows returned
     "description": "The AC is running but the room remains warm during lectures.",
     "status": "In progress",
     "reporter_id": 2,
-    "created_at": "2026-12-18 14:17:28",
-    "updated_at": "2026-12-18 14:17:28",
+    "created_at": "2026-12-18 14:42:10",
+    "updated_at": "2026-12-18 14:42:10",
     "building_code": "B",
     "building_name": "Main Academic Building",
     "room_code": "202",
@@ -180,7 +180,7 @@ Database check: 0 rows returned
         "from_status": null,
         "to_status": "New",
         "note": "Request submitted",
-        "created_at": "2026-12-18 14:17:28",
+        "created_at": "2026-12-18 14:42:10",
         "actor_name": "Hams Abbas",
         "actor_role": "student"
       },
@@ -189,7 +189,7 @@ Database check: 0 rows returned
         "from_status": "New",
         "to_status": "Assigned",
         "note": "Assigned to maintenance team",
-        "created_at": "2026-12-18 14:17:28",
+        "created_at": "2026-12-18 14:42:10",
         "actor_name": "Ahmed Ayoub",
         "actor_role": "staff"
       },
@@ -198,7 +198,7 @@ Database check: 0 rows returned
         "from_status": "Assigned",
         "to_status": "In progress",
         "note": "Inspection started",
-        "created_at": "2026-12-18 14:17:28",
+        "created_at": "2026-12-18 14:42:10",
         "actor_name": "Ahmed Ayoub",
         "actor_role": "staff"
       }
