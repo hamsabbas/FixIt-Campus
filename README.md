@@ -18,14 +18,16 @@ A responsive web application for reporting and managing maintenance problems in 
 
 ## Run locally
 
-1. Extract the project ZIP and open the `FixIt-Campus` folder in a terminal.
+1. Extract the project ZIP and open the extracted folder (`FixIt-Campus` or `FixIt-Campus-1.x`, the one that contains `package.json`) in a terminal.
 2. Install dependencies:
 
    ```bash
    npm install
    ```
 
-3. Copy `.env.example` to `.env`. Change `SESSION_SECRET` to a long random value.
+3. Copy `.env.example` to `.env`. Change `SESSION_SECRET` to a long random value, and set `SEED_STUDENT_PASSWORD` and `SEED_STAFF_PASSWORD` to the passwords you want for the demo accounts (at least 8 characters). No password is stored in the code.
+
+   On Windows PowerShell: `Copy-Item .env.example .env`, then edit `.env` in any text editor. If PowerShell blocks `npm`, use `npm.cmd` instead.
 4. Create the database and sample records:
 
    ```bash
@@ -47,9 +49,11 @@ The SQLite database is stored at `data/fixit-campus.sqlite`. It is persistent an
 
 | Role | Email | Password |
 |---|---|---|
-| Student | `nouran.ahmed13@msa.edu.eg` | `Student123!` |
-| Student | `hams.abbas@msa.edu.eg` | `Student123!` |
-| Staff | `ahmed.ayoub@msa.edu.eg` | `Staff123!` |
+| Student | `nouran.ahmed13@msa.edu.eg` | `SEED_STUDENT_PASSWORD` from `.env` |
+| Student | `hams.abbas@msa.edu.eg` | `SEED_STUDENT_PASSWORD` from `.env` |
+| Staff | `ahmed.ayoub@msa.edu.eg` | `SEED_STAFF_PASSWORD` from `.env` |
+
+The passwords are read from `.env` only when the database is first created. If you change them later, stop the server, delete `data/fixit-campus.sqlite` (and any `-wal`/`-shm` files) and start again.
 
 These are development/demo accounts only. Change them before any real deployment. The application is not connected to MSA's real login system.
 
@@ -163,3 +167,19 @@ This version follows the approved proposal: no photo/file uploads, email/SMS not
 - Capture real UI, HTTP, validation, persistence, accessibility and security evidence.
 - Confirm the final Git commit/tag and push meaningful commits to the team's repository.
 - Every team member should be able to explain one complete browser → HTTP → server → database → response → UI journey.
+
+## Demo script (about 5 minutes)
+
+Before the demo: `npm run db:seed` on a fresh database, then `npm start`, and open `http://localhost:3000`.
+
+| Step | Who / account | Action | What to point out |
+|---|---|---|---|
+| 1 | Nouran (student) | Sign in; type a wrong password first | 401 message; the email stays in the field |
+| 2 | Nouran | Filter Building B, Air conditioning, Open; search `projector`; Clear filters | J1: `GET /api/requests?...` in DevTools Network, 200; counts update from state |
+| 3 | Nouran | New request: A / 101 / Projector | J2 business rule: 409 names the existing request #1 |
+| 4 | Nouran | New request: C / Lab 2 / Wi-Fi / High, title and description | J2: `POST /api/requests` 201; request #3 page with one history entry |
+| 5 | Hams (staff account) | Sign out; sign in as staff; open request #3 | Only staff see the Update panel |
+| 6 | Hams | Note + Move to Assigned → In progress → Resolved | J3: `PATCH /api/requests/3/status` 200 each time; history grows |
+| 7 | Hams | Terminal: Ctrl + C, `npm start`, reload | Request #3 is still Resolved: data survives a restart |
+| 8 | Either | Terminal: `npm test` | 9/9 tests pass, including the regression test for diagnosis case 1 |
+
